@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Dashboard Pro - Enterprise Edition</title>
+  
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Launch Button -->
+<button class="launch-btn" id="launchBtn">
+  <i class="fas fa-rocket"></i> Launch Dashboard
+  <span class="badge-notif" id="notifCount">0</span>
+</button>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODALS -->
+<div id="modals-container"></div>
+
+<!-- MAIN APP -->
+<div class="app-overlay" id="appOverlay">
+  <div class="app-container" id="appContainer">
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-icon"><i class="fas fa-brain"></i></div>
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">Loading Dashboard</h2>
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText">0%</div>
+      <div class="progress-detail" id="progressDetail">Initializing...</div>
+      <div class="progress-steps" id="progressSteps">
+        <div class="step"><i class="fas fa-circle"></i> Connecting to server...</div>
+        <div class="step"><i class="fas fa-circle"></i> Detecting sheets...</div>
+        <div class="step"><i class="fas fa-circle"></i> Loading data...</div>
+        <div class="step"><i class="fas fa-circle"></i> Building dashboard...</div>
+        <div class="step"><i class="fas fa-circle"></i> Ready!</div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="app-header" id="appHeader">
+      <div class="brand">
+        <div class="logo"><i class="fas fa-brain"></i></div>
+        <h1>Smart<span>Insights</span> Pro</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" onclick="refreshData()"><i class="fas fa-sync-alt"></i> Refresh</button>
+        <button class="btn-export" onclick="openExportModal()"><i class="fas fa-file-export"></i> Export</button>
+        <button onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></button>
+        <button onclick="showHelp()"><i class="fas fa-question-circle"></i></button>
+      </div>
+      <div class="window-controls">
+        <button class="btn-close-window" onclick="closeApp()"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="app-tabs" id="appTabs">
+      <button class="tab-btn active" data-tab="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</button>
+      <button class="tab-btn" data-tab="data"><i class="fas fa-table"></i> Data Report</button>
+      <button class="tab-btn" data-tab="forms"><i class="fas fa-file-alt"></i> Forms</button>
+      <button class="tab-btn" data-tab="analytics"><i class="fas fa-brain"></i> Analytics</button>
+    </div>
+
+    <div class="app-body" id="appBody">
+      <!-- TAB: DASHBOARD -->
+      <div class="tab-content active" id="tab-dashboard">
+        <div id="dashboard-content"></div>
+      </div>
+
+      <!-- TAB: DATA -->
+      <div class="tab-content" id="tab-data">
+        <div id="data-content"></div>
+      </div>
+
+      <!-- TAB: FORMS -->
+      <div class="tab-content" id="tab-forms">
+        <div id="forms-content"></div>
+      </div>
+
+      <!-- TAB: ANALYTICS -->
+      <div class="tab-content" id="tab-analytics">
+        <div id="analytics-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script src="app.js"></script>
+</body>
+</html>
