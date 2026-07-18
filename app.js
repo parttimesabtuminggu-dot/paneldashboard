@@ -1,7 +1,7 @@
 // ============================================================
 // KONFIGURASI
 // ============================================================
-const API_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyvefj2_hRUNLnLuHhDxsxsccfYMBVfVb4QZQbUqSDK6fSRJxnJQHD9fwwR4nVe8-cs/exec";
 
 // ============================================================
 // STATE
