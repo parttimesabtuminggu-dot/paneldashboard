@@ -5,7 +5,7 @@
 // ============================================================
 // CONFIGURATION
 // ============================================================
-const API_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxZKsVhpZjs2yRf_UPAaOVGDrBbih_Szm4jJ-B_bR16tOFDgBx9mBOLsu1tSdwXJojgmg/exec";
 const APP_CONFIG = {
     name: 'Smart Insights Pro',
     version: '2.0.0',
